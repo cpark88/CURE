@@ -4,11 +4,12 @@
 
 ### Coupled User-Grouped Reinforcement Learning for Cross-Domain Recommendation with Non-Overlapping Users
 
+[![arXiv](https://img.shields.io/badge/arXiv-2612.04785-b31b1b)](https://arxiv.org/abs/2612.04785)
 [![NeurIPS 2026](https://img.shields.io/badge/NeurIPS-2026-8A2BE2)](https://neurips.cc/Conferences/2026)
 [![Python](https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.6-EE4C2C?logo=pytorch&logoColor=white)](https://pytorch.org/)
 [![Backbone](https://img.shields.io/badge/Backbone-Gemma--3--4B--it-4285F4)](https://huggingface.co/google/gemma-3-4b-it)
-[![Dataset](https://img.shields.io/badge/Data-Google%20Drive-34A853?logo=googledrive&logoColor=white)](https://drive.google.com/drive/folders/1uRyKuDbfqsOvr31d1UzJUoLm2SThp3eA?usp=drive_link)
+[![Dataset](https://img.shields.io/badge/Data-Hugging%20Face-FFD21E?logo=huggingface&logoColor=black)](https://huggingface.co/datasets/kidjung/CURE)
 
 </div>
 
@@ -86,11 +87,19 @@ We use Python 3.10+ and `transformers==4.51.3`, `torch==2.6.0`, `trl`, and `vllm
 
 ### 2. Dataset
 
-We release all the data used in the paper. It is reconstructed from the Amazon Reviews 2023 corpus, and the recommendation rationales were generated and refined with a large-scale LLM.
+We release all the data used in the paper on the Hugging Face Hub: [`kidjung/CURE`](https://huggingface.co/datasets/kidjung/CURE). The data is reconstructed from Amazon Reviews 2023 and MovieLens 32M, and the recommendation rationales were generated and refined with LLMs (see the dataset card).
 
-📦 **Download:** [Google Drive](https://drive.google.com/drive/folders/1uRyKuDbfqsOvr31d1UzJUoLm2SThp3eA?usp=drive_link)
+The dataset is gated for non-commercial research use. Accept the terms on the dataset page, log in with `hf auth login`, and download the files into `data/`:
 
-Put the downloaded files under `data/`.
+```python
+from huggingface_hub import snapshot_download
+
+snapshot_download(repo_id="kidjung/CURE", repo_type="dataset", local_dir="data")
+```
+
+This puts the in-domain test sets under `data/test_dataset/` and the cross-domain test sets under `data/cross_dataset/`. The evaluation scripts read both paths as they are. The raw ASP training records are under `data/train/`.
+
+The same files are also available on [Google Drive](https://drive.google.com/drive/folders/1uRyKuDbfqsOvr31d1UzJUoLm2SThp3eA?usp=drive_link).
 
 ### 3. Supervised Fine-Tuning
 
@@ -137,15 +146,17 @@ Set `model_name` inside each script to the checkpoint you want to evaluate.
 If you find this work useful, please cite our paper:
 
 ```bibtex
-@inproceedings{cure2026,
+@inproceedings{yun2026cure,
   title={CURE: Coupled User-Grouped Reinforcement Learning for Cross-Domain Recommendation with Non-Overlapping Users},
-  author={TBD},
+  author={Yun, Hyeongjun and Kim, Taesan and Hong, Dongjoon and Hong, Junui and Oh, Jihoon and Park, Kijung and Cho, MinCheol and Song, Kihyuk and Choo, Jaegul and Park, Chung},
   booktitle={Advances in Neural Information Processing Systems (NeurIPS)},
-  year={2026}
+  year={2026},
+  eprint={2612.04785},
+  archivePrefix={arXiv}
 }
 ```
 
-If you use the data, please also cite the Amazon Reviews 2023 paper:
+If you use the data, please also cite Amazon Reviews 2023 and, for the `ml_32m` files, MovieLens:
 
 ```bibtex
 @article{hou2024bridging,
@@ -153,6 +164,16 @@ If you use the data, please also cite the Amazon Reviews 2023 paper:
   author={Hou, Yupeng and Li, Jiacheng and He, Zhankui and Yan, An and Chen, Xiusi and McAuley, Julian},
   journal={arXiv preprint arXiv:2403.03952},
   year={2024}
+}
+
+@article{harper2015movielens,
+  title={The MovieLens Datasets: History and Context},
+  author={Harper, F. Maxwell and Konstan, Joseph A.},
+  journal={ACM Transactions on Interactive Intelligent Systems (TiiS)},
+  volume={5},
+  number={4},
+  pages={1--19},
+  year={2015}
 }
 ```
 
